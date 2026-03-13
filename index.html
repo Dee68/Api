@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API</title>
+    <style>
+        h1 {
+            text-align: center;
+        }
+        p {
+            text-align: center;   /* center the text */
+            font-size: 1.5rem;    /* increase size */
+            font-weight: bold;    /* make text bold */
+            margin-top: 20px;
+        }
+        button {
+            display: block;
+            margin: 40px auto;
+            padding: 10px 20px; 
+            font-size: 16px;           /* text size */
+            border-radius: 8px;        /* rounded corners */
+            border: 1px solid #ccc;    /* subtle border */
+            background-color: #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #4CAF50; /* hover background */
+            color: white;              /* hover text color */
+            transform: scale(1.05);    /* slight zoom on hover */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        button.active {
+            background-color: #2196F3; /* change color when active */
+            color: white;              /* text color */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transform: scale(1.05);
+        }
+        .card{
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 70%;
+            background-color: white;
+            color:#333;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 16px;
+            margin-left: 15%;
+            margin-right: 20%;
+            box-shadow: 0px 2px 6px rgba(173, 160, 160, 0.937);
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        } 
+        
+        .card:hover{
+                box-shadow: 0px 4px 12px rgba(35, 186, 98, 0.9); 
+                transform: scale(1.02);
+                
+        }
+        .card img {
+            width: 100%;      /* fill the card width */
+            height: auto;     /* keep image proportions */
+            border-radius: 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Examples</h1>
+    <button onclick="getInfo()"> Get a Dog Fact </button>
+    <!-- THis is the paragraph to display the fact -->
+    <p> Display the fact here: </p>
+    <div id="catFactID" class="card"></div>
+    <script>
+        async function getInfo() {
+            try {
+                const response = await fetch("https://dog.ceo/api/breeds/image/random");
+                const data = await response.json();
+                //console.log(data);
+                //jokes api
+                //https://official-joke-api.appspot.com/random_joke
+                const container = document.getElementById("catFactID");
+                //clear any image
+                container.innerHTML = "";  
+                //display dog image in the div
+
+                let image = document.createElement("img");
+                //image.width = 200;
+            
+                image.src = data.message;
+                //get the name of the breed
+                const breed = data.message.split("/")[4]; // the fifth element gives the name
+                document.getElementsByTagName("p")[0].textContent = breed;
+                container.appendChild(image);
+               
+                
+            } catch (error) {
+                console.log(`error Occured: ${error}`);
+            }
+        }
+    </script>
+</body>
+</html>
